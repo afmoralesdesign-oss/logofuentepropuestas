@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Fuente — Propuesta de Identidad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&family=Archivo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face { font-family: 'Goldenbook'; font-weight: 300; src: url('images/goldenbook-light.otf') format('opentype'); }
+        @font-face { font-family: 'Goldenbook'; font-weight: 700; src: url('images/goldenbook-bold.otf') format('opentype'); }
+        @font-face { font-family: 'Reiher Headline'; font-weight: 300; src: url('images/fonnts.com-Reiher-Headline-Light.otf') format('opentype'); }
+        @font-face { font-family: 'Reiher Headline'; font-weight: 700; src: url('images/fonnts.com-Reiher-Headline-Bold.otf') format('opentype'); }
+        @font-face { font-family: 'Peridot'; font-weight: 300; src: url('images/Fontspring-DEMO-peridotlatin-light.otf') format('opentype'); }
+        @font-face { font-family: 'Peridot'; font-weight: 500; src: url('images/Fontspring-DEMO-peridotlatin-medium.otf') format('opentype'); }
+        @font-face { font-family: 'Bebas Neue'; font-weight: 400; src: url('images/BebasNeue-Regular.ttf') format('truetype'); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --obsidian: #231f1b;
+            --cream: #f5f1e8;
+            --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        ::selection {
+            background-color: #aa6821;
+            color: var(--cream);
+        }
+
+        ::-moz-selection {
+            background-color: #aa6821;
+            color: var(--cream);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(245, 241, 232, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(35, 31, 27, 0.1);
+            animation: slideDown 0.8s ease;
+        }
+
+        .nav-links button {
+            background: transparent;
+            border: none;
+            color: var(--obsidian);
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 400;
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            border-radius: 8px;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-links button:hover {
+            background: rgba(35, 31, 27, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .nav-links button.active {
+            background: var(--obsidian);
+            color: var(--cream);
+        }
+
+        .logo-showcase {
+            background: var(--obsidian);
+            border-radius: 16px;
+            padding: 4rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: expandIn 0.8s ease;
+        }
+
+        .logo-principal {
+            width: 100%;
+            max-width: 450px;
+            height: 450px;
+            margin: 0 auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .logo-variation-card {
+            aspect-ratio: 1;
+            border: 1px solid rgba(245, 241, 232, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .logo-variation-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .objetivo-card {
+            background: var(--cream);
+            border: 2px solid var(--obsidian);
+            padding: 2.5rem;
+            border-radius: 12px;
+            transition: var(--transition);
+            animation: slideUp 0.6s ease backwards;
+        }
+
+        .logo-concept {
+            background: var(--cream);
+            border: 2px solid var(--obsidian);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .modal-content {
+            background: var(--cream);
+            width: 90%;
+            max-width: 1100px;
+            max-height: 90vh;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.4s ease;
+        }
+
+        .modal-header {
+            background: var(--cream);
+            color: var(--obsidian);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--obsidian);
+        }
+
+        .modal-title {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .modal-close {
+            background: var(--obsidian);
+            border: none;
+            color: var(--cream);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-weight: 300;
+        }
+
+        .modal-close:hover {
+            background: rgba(35, 31, 27, 0.8);
+            transform: scale(1.05);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: calc(90vh - 100px);
+        }
+
+        .modal-body::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .modal-body::-webkit-scrollbar-track {
+            background: rgba(35, 31, 27, 0.1);
+            border-radius: 10px;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: var(--obsidian);
+            border-radius: 10px;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb:hover {
+            background: rgba(35, 31, 27, 0.8);
+        }
+
+        .modal-grid img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+        }
+
+        .modal-grid img:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(35, 31, 27, 0.15);
+        }
+
+        .firma-section {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 3rem;
+            background: var(--cream);
+            border: 2px solid var(--obsidian);
+            border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--cream);
+            color: var(--obsidian);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(245, 241, 232, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(35, 31, 27, 0.1);
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links button {
+            background: transparent;
+            border: none;
+            color: var(--obsidian);
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 400;
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            border-radius: 8px;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-links button:hover {
+            background: rgba(35, 31, 27, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .nav-links button.active {
+            background: var(--obsidian);
+            color: var(--cream);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 3rem 4rem;
+            min-height: 100vh;
+        }
+
+        .section {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .portada {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .portada-label {
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            margin-bottom: 4rem;
+            opacity: 0.7;
+            animation: fadeIn 1s ease 0.3s backwards;
+        }
+
+        .portada-title-restaurante {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            margin-bottom: 1rem;
+            animation: fadeIn 1s ease 0.5s backwards;
+        }
+
+        .portada-title-main {
+            font-family: 'Archivo', sans-serif;
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 6rem;
+            animation: scaleIn 1s ease 0.7s backwards;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .portada-date {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            font-style: italic;
+            opacity: 0.6;
+            animation: fadeIn 1s ease 1s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .objetivos-header {
+            margin-bottom: 3rem;
+        }
+
+        .objetivos-numero {
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .objetivos-title {
+            font-family: 'Archivo', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .objetivos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .objetivo-card {
+            background: var(--cream);
+            border: 2px solid var(--obsidian);
+            padding: 2.5rem;
+            border-radius: 12px;
+            transition: var(--transition);
+            animation: slideUp 0.6s ease backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .objetivo-card:nth-child(1) { animation-delay: 0.1s; }
+        .objetivo-card:nth-child(2) { animation-delay: 0.2s; }
+        .objetivo-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .objetivo-numero-grande {
+            font-family: 'Archivo', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .objetivo-titulo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+        }
+
+        .objetivo-descripcion {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            opacity: 0.8;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .section-numero {
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .section-title {
+            font-family: 'Archivo', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            opacity: 0.6;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+
+        .reference-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .reference-btn {
+            aspect-ratio: 1;
+            background: var(--obsidian);
+            color: var(--cream);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeScale 0.6s ease backwards;
+        }
+
+        @keyframes fadeScale {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .reference-btn:nth-child(1) { animation-delay: 0.1s; }
+        .reference-btn:nth-child(2) { animation-delay: 0.2s; }
+        .reference-btn:nth-child(3) { animation-delay: 0.3s; }
+
+        .reference-btn:hover {
+            transform: scale(1.05);
+            background: var(--cream);
+            color: var(--obsidian);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(35, 31, 27, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--cream);
+            width: 90%;
+            max-width: 1100px;
+            max-height: 90vh;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.4s ease;
+        }
+
+        .modal-header {
+            background: var(--cream);
+            color: var(--obsidian);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--obsidian);
+        }
+
+        .modal-title {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .modal-close {
+            background: var(--obsidian);
+            border: none;
+            color: var(--cream);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-weight: 300;
+        }
+
+        .modal-close:hover {
+            background: rgba(35, 31, 27, 0.8);
+            transform: scale(1.05);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: calc(90vh - 80px);
+        }
+
+        .modal-body::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .modal-body::-webkit-scrollbar-track {
+            background: rgba(35, 31, 27, 0.1);
+            border-radius: 10px;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: var(--obsidian);
+            border-radius: 10px;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb:hover {
+            background: rgba(35, 31, 27, 0.8);
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .modal-grid img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+        }
+
+        .modal-grid img:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(35, 31, 27, 0.15);
+        }
+
+        .logo-section {
+            margin-bottom: 3rem;
+        }
+
+        .logo-showcase {
+            background: var(--obsidian);
+            border-radius: 16px;
+            padding: 4rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: expandIn 0.8s ease;
+        }
+
+        @keyframes expandIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .logo-principal {
+            width: 100%;
+            max-width: 450px;
+            height: 450px;
+            margin: 0 auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .logo-variations {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .logo-variation-card {
+            aspect-ratio: 1;
+            border: 1px solid rgba(245, 241, 232, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .logo-variation-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-variation-card:hover {
+            transform: scale(1.05);
+            border-color: var(--cream);
+        }
+
+        .logo-concept {
+            background: var(--cream);
+            border: 2px solid var(--obsidian);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .logo-concept-title {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .logo-concept-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            opacity: 0.8;
+        }
+
+        .recomendacion-card {
+            background: var(--obsidian);
+            color: var(--cream);
+            padding: 3rem;
+            border-radius: 0;
+            margin-bottom: 2rem;
+            animation: slideUp 0.6s ease;
+        }
+
+        .recomendacion-title {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .recomendacion-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .firma-section {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 3rem;
+            background: var(--cream);
+            border: 2px solid var(--obsidian);
+            border-radius: 12px;
+        }
+
+        .firma-label {
+            font-size: 0.85rem;
+            opacity: 0.5;
+            margin-bottom: 0.8rem;
+        }
+
+        .firma-nombre {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .firma-cargo {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            margin-top: 0.5rem;
+        }
+
+        /* ── RESPONSIVE ─────────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .nav-container { padding: 1.2rem 2rem; }
+            .container { padding: 7rem 2rem 4rem; }
+            .content-grid { grid-template-columns: 1fr 1.6fr; gap: 2.5rem; }
+            .portada-title-main { font-size: clamp(3rem, 8vw, 6rem); }
+            .objetivos-grid { gap: 1.5rem; }
+            .logo-principal { height: 350px; }
+            .logo-showcase { padding: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            /* Nav */
+            .nav-container { padding: 0.8rem 1rem; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+            .nav-links button { padding: 0.4rem 0.7rem; font-size: 0.72rem; }
+
+            /* Container */
+            .container { padding: 6rem 1rem 5rem; }
+
+            /* Portada */
+            .portada { min-height: 60vh; padding: 2rem 0; }
+            .portada-title-main { font-size: clamp(2.5rem, 12vw, 4rem); margin-bottom: 3rem; }
+            .portada-title-restaurante { font-size: 1rem; letter-spacing: 0.2em; }
+            .portada-date { font-size: 1.3rem; }
+            .portada-label { margin-bottom: 2rem; font-size: 0.8rem; }
+
+            /* Objetivos */
+            .objetivos-title { font-size: 1.8rem; }
+            .objetivos-grid { grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+            .objetivo-card { padding: 1.5rem; }
+            .objetivo-numero-grande { font-size: 2rem; }
+
+            /* Content grid (propuestas, antecedentes) */
+            .content-grid { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+            .sidebar { position: static; }
+            .section-title { font-size: 1.8rem; }
+            .section-subtitle { margin-bottom: 1.5rem; }
+
+            /* Antecedentes reference buttons */
+            .reference-buttons { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .reference-btn { padding: 1.2rem; font-size: 0.8rem; }
+
+            /* Logo showcase */
+            .logo-showcase { padding: 1.5rem; }
+            .logo-principal { height: 220px; max-width: 100%; }
+            .logo-variations { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1rem; }
+            .logo-variation-card { padding: 0.75rem; }
+
+            /* Palette/font buttons */
+            .palette-font-buttons { flex-wrap: wrap; gap: 0.5rem; }
+
+            /* Color modal */
+            .cm-body { grid-template-columns: 1fr; }
+            .cm-card { min-width: 0; }
+
+            /* Font modal */
+            .font-modal-content { width: 95%; }
+            .fm-body { padding: 1.2rem; }
+
+            /* Mockup modal */
+            .mockup-modal-content { width: 95%; }
+            .mockup-modal-body img { max-height: 60vw; }
+
+            /* Modal grid */
+            .modal-content { width: 95%; }
+            .modal-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+
+            /* Nav arrows */
+            .nav-arrows { bottom: 0.75rem; gap: 0.6rem; }
+            .arrow-btn { width: 42px; height: 42px; font-size: 1.2rem; }
+
+            /* Final slide */
+            .recomendacion-card { padding: 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links button { padding: 0.35rem 0.55rem; font-size: 0.65rem; }
+            .portada-title-main { font-size: clamp(2rem, 14vw, 3rem); }
+            .objetivos-title { font-size: 1.5rem; }
+            .section-title { font-size: 1.5rem; }
+            .reference-buttons { grid-template-columns: 1fr 1fr; }
+            .logo-variations { grid-template-columns: repeat(3, 1fr); }
+            .logo-principal { height: 180px; }
+            .logo-showcase { padding: 1rem; }
+            .modal-grid { grid-template-columns: 1fr 1fr; }
+            .cm-card-top { height: 80px; }
+            .cm-specs { flex-direction: column; gap: 0.4rem; }
+        }
+
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cream);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeOut 0.5s ease 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        .loader-text {
+            font-family: 'Archivo', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            animation: pulse 1s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .zoomable {
+            cursor: zoom-in;
+            transition: var(--transition);
+        }
+
+        .zoom-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+
+        .zoom-overlay.active {
+            display: flex;
+        }
+
+        .zoom-overlay img {
+            max-width: 95%;
+            max-height: 95vh;
+            object-fit: contain;
+        }
+
+        .nav-arrows {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 999;
+        }
+
+        .arrow-btn {
+            background: var(--obsidian);
+            color: var(--cream);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(35, 31, 27, 0.2);
+        }
+
+        .arrow-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(35, 31, 27, 0.3);
+            background: #aa6821;
+        }
+
+        .arrow-btn:active {
+            transform: translateY(-1px) scale(1.05);
+        }
+
+        .arrow-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .arrow-btn:disabled:hover {
+            transform: none;
+            box-shadow: 0 4px 15px rgba(35, 31, 27, 0.2);
+            background: var(--obsidian);
+        }
+
+        /* arrow responsive handled above */
+
+        .info-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .info-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--cream);
+            border: 2px solid var(--obsidian);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .info-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(35, 31, 27, 0.15);
+        }
+
+        .color-square {
+            width: 30px;
+            height: 30px;
+            background: #d4a574;
+            border-radius: 4px;
+        }
+
+        .font-letter {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--obsidian);
+        }
+
+        /* ── Botones Paleta + Font ───────────────────────────── */
+        .palette-font-buttons {
+            display: flex;
+            gap: 0.7rem;
+            margin-top: 1.4rem;
+        }
+        .pf-btn-wrap {
+            background: var(--cream);
+            border: 2px solid var(--obsidian);
+            border-radius: 8px;
+            padding: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pf-btn-wrap:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(35,31,27,0.14);
+        }
+        .pf-color-square {
+            width: 34px;
+            height: 34px;
+            border-radius: 5px;
+        }
+        .pf-btn-font {
+            width: 34px;
+            height: 34px;
+            border-radius: 5px;
+            background: var(--obsidian);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+        }
+        .pf-btn-font .f-upper {
+            font-family: 'Archivo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--cream);
+            line-height: 1;
+        }
+        .pf-btn-font .f-lower {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 300;
+            color: rgba(245,241,232,0.6);
+            line-height: 1;
+            margin-top: 3px;
+        }
+        /* ── Color Modal ─────────────────────────────────────── */
+        .color-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(35,31,27,0.92);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn .3s ease;
+        }
+        .color-modal.active { display: flex; }
+        .color-modal-content {
+            background: var(--cream);
+            width: 90%;
+            max-width: 860px;
+            border-radius: 16px;
+            overflow: hidden;
+            animation: slideUp .35s ease;
+        }
+        .cm-header {
+            background: var(--cream);
+            border-bottom: 2px solid var(--obsidian);
+            padding: 1.4rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cm-header h3 {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .cm-body {
+            padding: 1.8rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+        .cm-card {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1.5px solid rgba(35,31,27,0.13);
+        }
+        .cm-card-top {
+            height: 86px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding: 0.7rem 0.9rem;
+        }
+        .cm-card-badge {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            opacity: 0.65;
+        }
+        .cm-card-bottom {
+            background: #fff;
+            padding: 0.85rem 1rem;
+            border-top: 1.5px solid rgba(35,31,27,0.08);
+        }
+        .cm-card-name {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--obsidian);
+            margin-bottom: 0.55rem;
+        }
+        .cm-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.35rem;
+        }
+        .cm-spec-col { display: flex; flex-direction: column; gap: 0.12rem; }
+        .cm-spec-head {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--obsidian);
+            opacity: 0.5;
+            background: rgba(35,31,27,0.07);
+            padding: 2px 4px;
+            border-radius: 3px;
+            text-align: center;
+        }
+        .cm-spec-val {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: var(--obsidian);
+            text-align: center;
+        }
+
+        /* ── Font Modal ──────────────────────────────────────── */
+        .font-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(35,31,27,0.92);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn .3s ease;
+        }
+        .font-modal.active { display: flex; }
+        .font-modal-content {
+            background: var(--cream);
+            width: 90%;
+            max-width: 680px;
+            border-radius: 16px;
+            overflow: hidden;
+            animation: slideUp .35s ease;
+        }
+        .fm-header {
+            background: var(--cream);
+            border-bottom: 2px solid var(--obsidian);
+            padding: 1.4rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .fm-header h3 {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .fm-body {
+            padding: 1.8rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+            max-height: 70vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .fm-block {
+            border-bottom: 1px solid rgba(35,31,27,0.1);
+            padding-bottom: 1.5rem;
+        }
+        .fm-block:last-child { border-bottom: none; padding-bottom: 0; }
+        .fm-tag {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            opacity: 0.4;
+            margin-bottom: 0.6rem;
+        }
+        .fm-close-btn {
+            background: var(--obsidian);
+            border: none;
+            color: var(--cream);
+            width: 36px; height: 36px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .fm-close-btn:hover { background: rgba(35,31,27,0.75); transform: scale(1.05); }
+        /* cm-body responsive handled above */
+
+
+        /* ── Mockup Button + Modal ───────────────────────────── */
+        .pf-btn-mockup {
+            width: 34px;
+            height: 34px;
+            border-radius: 5px;
+            background: var(--obsidian);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pf-btn-mockup svg {
+            width: 18px; height: 18px;
+            fill: none;
+            stroke: var(--cream);
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .mockup-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(35,31,27,0.92);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn .3s ease;
+        }
+        .mockup-modal.active { display: flex; }
+        .mockup-modal-content {
+            background: var(--cream);
+            width: 90%;
+            max-width: 620px;
+            border-radius: 16px;
+            overflow: hidden;
+            animation: slideUp .35s ease;
+        }
+        .mockup-modal-header {
+            background: var(--cream);
+            border-bottom: 2px solid var(--obsidian);
+            padding: 1.4rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mockup-modal-header h3 {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .mockup-modal-body {
+            padding: 1.8rem 2rem;
+        }
+        .mockup-modal-body img {
+            width: 100%;
+            border-radius: 10px;
+            display: block;
+            cursor: zoom-in;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-text">LA FUENTE</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><button class="nav-btn active" data-section="portada">01. Portada</button></li>
+                <li><button class="nav-btn" data-section="objetivos">02. Objetivos</button></li>
+                <li><button class="nav-btn" data-section="antecedentes">03. Antecedentes</button></li>
+                <li><button class="nav-btn" data-section="propuesta-1">04. Propuesta 1</button></li>
+                <li><button class="nav-btn" data-section="propuesta-2">05. Propuesta 2</button></li>
+                <li><button class="nav-btn" data-section="propuesta-3">06. Propuesta 3</button></li>
+                <li><button class="nav-btn" data-section="propuesta-4">07. Propuesta 4</button></li>
+                <li><button class="nav-btn" data-section="recomendacion">08. Final</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Botones de navegación -->
+    <div class="nav-arrows">
+        <button class="arrow-btn" id="prevBtn" onclick="navigateSection(-1)">‹</button>
+        <button class="arrow-btn" id="nextBtn" onclick="navigateSection(1)">›</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- 01. Portada -->
+        <section id="portada" class="section active">
+            <div class="portada">
+                <div class="portada-label">PROPUESTA DE LOGO</div>
+                <div class="portada-title-restaurante">RESTAURANTE</div>
+                <h1 class="portada-title-main">LA FUENTE</h1>
+                <div class="portada-date">18.02.2026</div>
+            </div>
+        </section>
+
+        <!-- 02. Objetivos del Proyecto -->
+        <section id="objetivos" class="section">
+            <div class="objetivos-header">
+                <div class="objetivos-numero">02. Objetivo del Proyecto</div>
+                <h2 class="objetivos-title">PROPÓSITOS DEL PROYECTO</h2>
+            </div>
+
+            <div class="objetivos-grid">
+                <div class="objetivo-card">
+                    <div class="objetivo-numero-grande">2.1</div>
+                    <div class="objetivo-titulo">Identidad Visual</div>
+                    <div class="objetivo-descripcion">
+                        Desarrollar la identidad visual alineada a la posición y línea gráfica del hotel "Del Patio".
+                    </div>
+                </div>
+
+                <div class="objetivo-card">
+                    <div class="objetivo-numero-grande">2.2</div>
+                    <div class="objetivo-titulo">Propuesta</div>
+                    <div class="objetivo-descripcion">
+                        Fortalecer la propuesta, elegante y minimalista, de descanso y el espíritu de explorador, de la línea del hotel para que ambos universos puedan coexistir.
+                    </div>
+                </div>
+
+                <div class="objetivo-card">
+                    <div class="objetivo-numero-grande">2.3</div>
+                    <div class="objetivo-titulo">Marca</div>
+                    <div class="objetivo-descripcion">
+                        Crear una marca que esté alineada con la identidad gráfica del hotel.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. Antecedentes -->
+        <section id="antecedentes" class="section">
+            <div class="content-grid">
+                <div class="sidebar">
+                    <div class="section-numero">03. Antecedentes</div>
+                    <h2 class="section-title">Antecedentes</h2>
+                    <p class="section-subtitle">
+                        Se buscaba explorar ideas con propuestas elegantes y minimalistas, con un nivel de abstracción suficiente para visualizar claramente el ícono de la fuente, elemento representativo del restaurante. Se encontraron propuestas de logos de restaurantes elegantes y hoteles boutique con una estética similar a la del Hotel Del Patio, para explorar nuevas alternativas teniendo en cuenta la identidad y personalidad del hotel ya existente.
+                    </p>
+                </div>
+                <div>
+                    <div class="reference-buttons">
+                        <button class="reference-btn" onclick="openModal('iconografia')">
+                            Iconografía<br>de Agua y<br>Fuentes
+                        </button>
+                        <button class="reference-btn" onclick="openModal('boutique')">
+                            Hoteles<br>Boutique<br>de Lujo
+                        </button>
+                        <button class="reference-btn" onclick="openModal('color')">
+                            Paletas de<br>Color
+                        </button>
+                        <button class="reference-btn" onclick="openModal('fonts')">
+                            Tipografías<br>de<br>Referencias
+                        </button>
+                        <button class="reference-btn" onclick="openModal('restaurantes')">
+                            Referencias<br>de<br>Restaurantes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Propuesta 1 -->
+        <section id="propuesta-1" class="section">
+            <div class="content-grid">
+                <div class="sidebar">
+                    <div class="section-numero">04. Propuesta 1</div>
+                    <h2 class="section-title">Propuesta 1</h2>
+                    <p class="section-subtitle">Primera exploración de identidad</p>
+                    <div class="palette-font-buttons">
+                        <div class="pf-btn-wrap" onclick="document.getElementById('cm-p1').classList.add('active');document.body.style.overflow='hidden'" title="Paleta de color">
+                            <div class="pf-color-square" style="background:#b5522a;"></div>
+                        </div>
+                        <div class="pf-btn-wrap" onclick="document.getElementById('fm-p1').classList.add('active');document.body.style.overflow='hidden'" title="Tipografía">
+                            <div class="pf-btn-font">
+                                <span class="f-upper">A</span><span class="f-lower">a</span>
+                            </div>
+                        </div>
+                        <div class="pf-btn-wrap" onclick="document.getElementById('mm-p1').classList.add('active');document.body.style.overflow='hidden'" title="Mockup">
+                            <div class="pf-btn-mockup"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="logo-section">
+                        <div class="logo-showcase">
+                            <img src="images/img_1.jpg" alt="Propuesta 1 Principal" class="logo-principal">
+                            <div class="logo-variations">
+                                <div class="logo-variation-card">
+                                    <img src="images/img_2.jpg" alt="Negativa">
+                                </div>
+                                <div class="logo-variation-card">
+                                    <img src="images/img_3.jpg" alt="Terracota">
+                                </div>
+                                <div class="logo-variation-card">
+                                    <img src="images/img_4.jpg" alt="Malva">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. Propuesta 2 -->
+        <section id="propuesta-2" class="section">
+            <div class="content-grid">
+                <div class="sidebar">
+                    <div class="section-numero">05. Propuesta 2</div>
+                    <h2 class="section-title">Propuesta 2</h2>
+                    <p class="section-subtitle">Segunda exploración de identidad</p>
+                    <div class="palette-font-buttons">
+                        <div class="pf-btn-wrap" onclick="document.getElementById('cm-p2').classList.add('active');document.body.style.overflow='hidden'" title="Paleta de color">
+                            <div class="pf-color-square" style="background:#aa6821;"></div>
+                        </div>
+                        <div class="pf-btn-wrap" onclick="document.getElementById('fm-p2').classList.add('active');document.body.style.overflow='hidden'" title="Tipografía">
+                            <div class="pf-btn-font">
+                                <span class="f-upper">A</span><span class="f-lower">a</span>
+                            </div>
+                        </div>
+                        <div class="pf-btn-wrap" onclick="document.getElementById('mm-p2').classList.add('active');document.body.style.overflow='hidden'" title="Mockup">
+                            <div class="pf-btn-mockup"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="logo-section">
+                        <div class="logo-showcase">
+                            <img src="images/img_5.jpg" alt="Propuesta 2 Positivo" class="logo-principal">
+                            <div class="logo-variations">
+                                <div class="logo-variation-card">
+                                    <img src="images/img_6.jpg" alt="Negativo">
+                                </div>
+                                <div class="logo-variation-card">
+                                    <img src="images/img_7.jpg" alt="Mostaza">
+                                </div>
+                                <div class="logo-variation-card">
+                                    <img src="images/img_8.jpg" alt="Arcilla">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. Propuesta 3 -->
+        <section id="propuesta-3" class="section">
+            <div class="content-grid">
+                <div class="sidebar">
+                    <div class="section-numero">06. Propuesta 3</div>
+                    <h2 class="section-title">Propuesta 3</h2>
+                    <p class="section-subtitle">Refinamiento del concepto</p>
+                    <div class="palette-font-buttons">
+                        <div class="pf-btn-wrap" onclick="document.getElementById('cm-p3').classList.add('active');document.body.style.overflow='hidden'" title="Paleta de color">
+                            <div class="pf-color-square" style="background:#87421e;"></div>
+                        </div>
+                        <div class="pf-btn-wrap" onclick="document.getElementById('fm-p3').classList.add('active');document.body.style.overflow='hidden'" title="Tipografía">
+                            <div class="pf-btn-font">
+                                <span class="f-upper">A</span><span class="f-lower">a</span>
+                            </div>
+                        </div>
+                        <div class="pf-btn-wrap" onclick="document.getElementById('mm-p3').classList.add('active');document.body.style.overflow='hidden'" title="Mockup">
+                            <div class="pf-btn-mockup"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="logo-section">
+                        <div class="logo-showcase">
+                            <img src="images/img_9.jpg" alt="Propuesta 3 Principal" class="logo-principal">
+                            <div class="logo-variations">
+                                <div class="logo-variation-card">
+                                    <img src="images/img_10.jpg" alt="Negativo">
+                                </div>
+                                <div class="logo-variation-card">
+                                    <img src="images/img_11.jpg" alt="Naranja">
+                                </div>
+                                <div class="logo-variation-card">
+                                    <img src="images/img_12.jpg" alt="Rojo">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07. Propuesta 4 -->
+        <section id="propuesta-4" class="section">
+            <div class="content-grid">
+                <div class="sidebar">
+                    <div class="section-numero">07. Propuesta 4</div>
+                    <h2 class="section-title">Propuesta 4</h2>
+                    <p class="section-subtitle">Cuarta exploración de identidad</p>
+                    <div class="palette-font-buttons">
+                        <div class="pf-btn-wrap" onclick="document.getElementById('cm-p4').classList.add('active');document.body.style.overflow='hidden'" title="Paleta de color">
+                            <div class="pf-color-square" style="background:rgb(223,109,81);"></div>
+                        </div>
+                        <div class="pf-btn-wrap" onclick="document.getElementById('fm-p4').classList.add('active');document.body.style.overflow='hidden'" title="Tipografía">
+                            <div class="pf-btn-font">
+                                <span class="f-upper">A</span><span class="f-lower">a</span>
+                            </div>
+                        </div>
+                        <div class="pf-btn-wrap" onclick="document.getElementById('mm-p4').classList.add('active');document.body.style.overflow='hidden'" title="Mockup">
+                            <div class="pf-btn-mockup"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="logo-section">
+                        <div class="logo-showcase">
+                            <img src="images/Logo Restaurante La Fuente_Logo La Fuente un color.jpg" alt="Propuesta 4 Principal" class="logo-principal">
+                            <div class="logo-variations">
+                                <div class="logo-variation-card">
+                                    <img src="images/Logo Restaurante La Fuente_Logo La Fuente negativo.jpg" alt="Negativo">
+                                </div>
+                                <div class="logo-variation-card">
+                                    <img src="images/Logo Restaurante La Fuente_Logo La Fuente Negativo naranja.jpg" alt="Naranja">
+                                </div>
+                                <div class="logo-variation-card">
+                                    <img src="images/Logo Restaurante La Fuente_Logo La Fuente colores.jpg" alt="Colores">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08. Final -->
+        <section id="recomendacion" class="section">
+            <div style="text-align: center; padding: 4rem 2rem;">
+                <h2 style="font-family: 'Archivo', sans-serif; font-size: 4rem; font-weight: 700; margin-bottom: 3rem; letter-spacing: 0.05em;">GRACIAS</h2>
+
+                <div style="background: var(--obsidian); color: var(--cream); padding: 3rem; border-radius: 12px; max-width: 900px; margin: 0 auto 3rem;">
+                    <p style="font-size: 1.2rem; line-height: 1.8;">
+                        Agradecemos su tiempo y atención al revisar estas propuestas. Quedamos a su disposición para cualquier ajuste o comentario.
+                    </p>
+                </div>
+
+                <div style="background: var(--obsidian); border: 2px solid var(--obsidian); padding: 2.5rem; border-radius: 12px; max-width: 500px; margin: 0 auto;">
+                    <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 1rem; color: var(--cream);">Presentado por</p>
+                    <img src="images/Icono_Markethink.png" alt="Markethink" style="max-width: 180px; height: auto; display: block; margin: 0 auto;">
+                </div>
+            </div>
+        </section>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals for References -->
+    <div id="modal-iconografia" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Iconografía de Agua y Fuentes</h3>
+                <button class="modal-close" onclick="closeModal('iconografia')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid">
+                    <img src="images/img_13.jpg" alt="Iconografía 1" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_14.jpg" alt="Iconografía 2" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_15.jpg" alt="Iconografía 3" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_16.jpg" alt="Iconografía 4" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_17.jpg" alt="Iconografía 5" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_18.jpg" alt="Iconografía 6" class="modal-img zoomable" onclick="zoomImage(this)">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-boutique" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Hoteles Boutique de Lujo</h3>
+                <button class="modal-close" onclick="closeModal('boutique')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid">
+                    <img src="images/img_19.jpg" alt="Boutique 1" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_20.jpg" alt="Boutique 2" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_21.jpg" alt="Boutique 3" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_22.jpg" alt="Boutique 4" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_23.jpg" alt="Boutique 5" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_24.jpg" alt="Boutique 6" class="modal-img zoomable" onclick="zoomImage(this)">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-color" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Paletas de Color</h3>
+                <button class="modal-close" onclick="closeModal('color')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid">
+                    <img src="images/img_25.jpg" alt="Color 1" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_26.jpg" alt="Color 2" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_27.jpg" alt="Color 3" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_28.jpg" alt="Color 4" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_29.jpg" alt="Color 5" class="modal-img zoomable" onclick="zoomImage(this)">
+                    <img src="images/img_30.jpg" alt="Color 6" class="modal-img zoomable" onclick="zoomImage(this)">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Fonts -->
+    <div id="modal-fonts" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Tipografías de Referencias</h3>
+                <button class="modal-close" onclick="closeModal('fonts')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid">
+                        <img src="images/img_31.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                        <img src="images/img_32.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                        <img src="images/img_33.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                        <img src="images/img_34.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                        <img src="images/img_35.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                        <img src="images/img_36.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Restaurantes -->
+    <div id="modal-restaurantes" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Referencias de Restaurantes</h3>
+                <button class="modal-close" onclick="closeModal('restaurantes')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid">
+                        <img src="images/img_37.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                        <img src="images/img_38.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                        <img src="images/img_39.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                        <img src="images/img_40.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                        <img src="images/img_41.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                        <img src="images/img_42.jpg" class="modal-img zoomable" onclick="zoomImage(this)">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay para zoom -->
+    <div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
+        <img src="" alt="Zoomed image">
+    </div>
+
+    <script>
+        // Navigation functionality
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section');
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                sections.forEach(section => section.classList.remove('active'));
+
+                button.classList.add('active');
+                const sectionId = button.getAttribute('data-section');
+                const targetSection = document.getElementById(sectionId);
+                targetSection.classList.add('active');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Modal functions
+        function openModal(type) {
+            const modal = document.getElementById('modal-' + type);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById('modal-' + type);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.portada-title-main');
+            parallaxElements.forEach(element => {
+                element.style.transform = `translateY(${scrolled * 0.3}px)`;
+            });
+        });
+
+        // Navegación con botones de flechas
+        let currentSectionIndex = 0;
+        const sectionOrder = ['portada', 'objetivos', 'antecedentes', 'propuesta-1', 'propuesta-2', 'propuesta-3', 'propuesta-4', 'recomendacion'];
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentSectionIndex === 0;
+            nextBtn.disabled = currentSectionIndex === sectionOrder.length - 1;
+        }
+
+        function navigateSection(direction) {
+            const newIndex = currentSectionIndex + direction;
+            
+            if (newIndex >= 0 && newIndex < sectionOrder.length) {
+                currentSectionIndex = newIndex;
+                const targetSection = sectionOrder[currentSectionIndex];
+                const targetButton = document.querySelector(`[data-section="${targetSection}"]`);
+                
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                sections.forEach(section => section.classList.remove('active'));
+                
+                targetButton.classList.add('active');
+                document.getElementById(targetSection).classList.add('active');
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                updateNavigationButtons();
+            }
+        }
+
+        // Actualizar índice cuando se hace clic en navegación
+        navButtons.forEach((button, index) => {
+            button.addEventListener('click', () => {
+                currentSectionIndex = sectionOrder.indexOf(button.getAttribute('data-section'));
+                updateNavigationButtons();
+            });
+        });
+
+        // Inicializar botones
+        updateNavigationButtons();
+
+        // Navegación con flechas del teclado
+        document.addEventListener('keydown', (e) => {
+            // No activar si hay un modal abierto o el usuario está escribiendo
+            const modalOpen = document.querySelector('.modal.active, .color-modal.active, .font-modal.active, .zoom-overlay.active');
+            if (modalOpen) return;
+            if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                navigateSection(1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                navigateSection(-1);
+            }
+        });
+
+        // Zoom de imágenes
+        function zoomImage(img) {
+            const overlay = document.getElementById('zoomOverlay');
+            overlay.querySelector('img').src = img.src;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeZoom() {
+            document.getElementById('zoomOverlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Hacer logos clickeables
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.logo-principal, .logo-variation-card img').forEach(img => {
+                img.classList.add('zoomable');
+                img.style.cursor = 'zoom-in';
+                img.onclick = () => zoomImage(img);
+            });
+        });
+
+        // Close color/font/mockup modals on outside click
+        document.querySelectorAll('.color-modal, .font-modal, .mockup-modal').forEach(m => {
+            m.addEventListener('click', function(e) {
+                const inner = this.querySelector('.color-modal-content, .font-modal-content, .mockup-modal-content');
+                if (inner && !inner.contains(e.target)) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>    <!-- Mockup Modal p1 -->
+    <div class="mockup-modal" id="mm-p1">
+        <div class="mockup-modal-content">
+            <div class="mockup-modal-header">
+                <h3>Mockup — Propuesta 1</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('mm-p1').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="mockup-modal-body">
+                <img src="images/img_43.jpg" alt="Mockup Propuesta 1" onclick="zoomImage(this)">
+            </div>
+        </div>
+    </div>
+    <!-- Mockup Modal p2 -->
+    <div class="mockup-modal" id="mm-p2">
+        <div class="mockup-modal-content">
+            <div class="mockup-modal-header">
+                <h3>Mockup — Propuesta 2</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('mm-p2').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="mockup-modal-body">
+                <img src="images/img_44.jpg" alt="Mockup Propuesta 2" onclick="zoomImage(this)">
+            </div>
+        </div>
+    </div>
+    <!-- Mockup Modal p3 -->
+    <div class="mockup-modal" id="mm-p3">
+        <div class="mockup-modal-content">
+            <div class="mockup-modal-header">
+                <h3>Mockup — Propuesta 3</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('mm-p3').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="mockup-modal-body">
+                <img src="images/img_45.jpg" alt="Mockup Propuesta 3" onclick="zoomImage(this)">
+            </div>
+        </div>
+    </div>
+    <!-- Mockup Modal p4 -->
+    <div class="mockup-modal" id="mm-p4">
+        <div class="mockup-modal-content">
+            <div class="mockup-modal-header">
+                <h3>Mockup — Propuesta 4</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('mm-p4').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="mockup-modal-body">
+                <img src="images/Logo Restaurante La Fuente_Mockup La Fuente cartel.jpg" alt="Mockup Propuesta 4" onclick="zoomImage(this)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Color Modal p1 -->
+    <div class="color-modal" id="cm-p1">
+        <div class="color-modal-content">
+            <div class="cm-header">
+                <h3>Paleta de Color — Propuesta 1</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('cm-p1').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="cm-body">
+                
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#231f1b;">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">PRIMARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">OBSIDIANA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 4280 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">35 31 27</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">68 65 69 75</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#f5f1e8;">
+                            <span class="cm-card-badge" style="color:#231f1b;">SECUNDARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">CREMA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 9183 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">245 241 232</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">3 4 8 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#b5522a;">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">TERCIARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">TERRACOTA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 1535 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">181 82 42</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">14 66 80 3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#5a566e;">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">TERCIARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">MALVA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 7671 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">90 86 110</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">41 36 15 28</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <!-- Color Modal p2 -->
+    <div class="color-modal" id="cm-p2">
+        <div class="color-modal-content">
+            <div class="cm-header">
+                <h3>Paleta de Color — Propuesta 2</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('cm-p2').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="cm-body">
+                
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#231f1b;">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">PRIMARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">OBSIDIANA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 4280 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">35 31 27</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">68 65 69 75</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#f5f1e8;">
+                            <span class="cm-card-badge" style="color:#231f1b;">SECUNDARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">CREMA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 9183 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">245 241 232</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">3 4 8 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#aa6821;">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">TERCIARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">MOSTAZA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 124 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">170 104 33</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">0 39 81 33</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#43443f;">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">TERCIARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">ARCILLA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 1615 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">67 68 63</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">1 1 7 74</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <!-- Color Modal p3 -->
+    <div class="color-modal" id="cm-p3">
+        <div class="color-modal-content">
+            <div class="cm-header">
+                <h3>Paleta de Color — Propuesta 3</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('cm-p3').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="cm-body">
+                
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#231f1b;">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">PRIMARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">OBSIDIANA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 4280 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">35 31 27</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">68 65 69 75</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#f5f1e8;">
+                            <span class="cm-card-badge" style="color:#231f1b;">SECUNDARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">CREMA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 9183 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">245 241 232</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">3 4 8 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#87421e;">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">TERCIARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">TERRACOTA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 1585 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">135 66 30</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">0 51 78 47</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#421812;">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">TERCIARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">CARMESÍ</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE 7621 C</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">66 24 18</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">0 64 73 74</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <!-- Color Modal p4 -->
+    <div class="color-modal" id="cm-p4">
+        <div class="color-modal-content">
+            <div class="cm-header">
+                <h3>Paleta de Color — Propuesta 4</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('cm-p4').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="cm-body">
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:rgb(223,109,81);">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">PRIMARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">NARANJA</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">—</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">223 109 81</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">9 70 72 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:rgb(63,83,100);">
+                            <span class="cm-card-badge" style="color:#f5f1e8;">SECUNDARIO</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">AZUL</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">—</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">63 83 100</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">78 60 44 25</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cm-card">
+                        <div class="cm-card-top" style="background:#ffffff; border: 1px solid rgba(35,31,27,0.12);">
+                            <span class="cm-card-badge" style="color:#231f1b;">BLANCO IMPRESIÓN</span>
+                        </div>
+                        <div class="cm-card-bottom">
+                            <div class="cm-card-name">BLANCO</div>
+                            <div class="cm-specs">
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">Pantone</span>
+                                    <span class="cm-spec-val">PANTONE White</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">RGB</span>
+                                    <span class="cm-spec-val">255 255 255</span>
+                                </div>
+                                <div class="cm-spec-col">
+                                    <span class="cm-spec-head">CMYK</span>
+                                    <span class="cm-spec-val">0 0 0 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <!-- Font Modal p1 -->
+    <div class="font-modal" id="fm-p1">
+        <div class="font-modal-content">
+            <div class="fm-header">
+                <h3>Tipografía — Propuesta 1</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('fm-p1').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="fm-body">
+                <div class="fm-block">
+                    <div class="fm-tag">Goldenbook — Light</div>
+                    <div style="font-family:'Goldenbook', serif;font-weight:300;font-size:1.8rem;line-height:1.5;color:var(--obsidian);margin-bottom:.6rem;word-break:break-all;overflow-wrap:break-word;">AaBbCcDdEeFfGgHhIiJjKkLlMmNnÑñOoPpQqRrSsTtUuVvWwXxYyZz</div>
+                    <div style="font-family:'Goldenbook', serif;font-weight:300;font-size:.88rem;line-height:1.7;opacity:.68;color:var(--obsidian);">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+                </div>
+                <div class="fm-block">
+                    <div class="fm-tag">Goldenbook — Bold</div>
+                    <div style="font-family:'Goldenbook', serif;font-weight:700;font-size:1.8rem;line-height:1.5;color:var(--obsidian);margin-bottom:.6rem;word-break:break-all;overflow-wrap:break-word;">AaBbCcDdEeFfGgHhIiJjKkLlMmNnÑñOoPpQqRrSsTtUuVvWwXxYyZz</div>
+                    <div style="font-family:'Goldenbook', serif;font-weight:700;font-size:.88rem;line-height:1.7;opacity:.68;color:var(--obsidian);">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Font Modal p2 -->
+    <div class="font-modal" id="fm-p2">
+        <div class="font-modal-content">
+            <div class="fm-header">
+                <h3>Tipografía — Propuesta 2</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('fm-p2').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="fm-body">
+                <div class="fm-block">
+                    <div class="fm-tag">Reiher Headline — Light</div>
+                    <div style="font-family:'Reiher Headline', serif;font-weight:300;font-size:1.8rem;line-height:1.5;color:var(--obsidian);margin-bottom:.6rem;word-break:break-all;overflow-wrap:break-word;">AaBbCcDdEeFfGgHhIiJjKkLlMmNnÑñOoPpQqRrSsTtUuVvWwXxYyZz</div>
+                    <div style="font-family:'Reiher Headline', serif;font-weight:300;font-size:.88rem;line-height:1.7;opacity:.68;color:var(--obsidian);">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+                </div>
+                <div class="fm-block">
+                    <div class="fm-tag">Reiher Headline — Bold</div>
+                    <div style="font-family:'Reiher Headline', serif;font-weight:700;font-size:1.8rem;line-height:1.5;color:var(--obsidian);margin-bottom:.6rem;word-break:break-all;overflow-wrap:break-word;">AaBbCcDdEeFfGgHhIiJjKkLlMmNnÑñOoPpQqRrSsTtUuVvWwXxYyZz</div>
+                    <div style="font-family:'Reiher Headline', serif;font-weight:700;font-size:.88rem;line-height:1.7;opacity:.68;color:var(--obsidian);">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Font Modal p3 -->
+    <div class="font-modal" id="fm-p3">
+        <div class="font-modal-content">
+            <div class="fm-header">
+                <h3>Tipografía — Propuesta 3</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('fm-p3').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="fm-body">
+                <div class="fm-block">
+                    <div class="fm-tag">Peridot — Light</div>
+                    <div style="font-family:'Peridot', sans-serif;font-weight:300;font-size:1.8rem;line-height:1.5;color:var(--obsidian);margin-bottom:.6rem;word-break:break-all;overflow-wrap:break-word;">AaBbCcDdEeFfGgHhIiJjKkLlMmNnÑñOoPpQqRrSsTtUuVvWwXxYyZz</div>
+                    <div style="font-family:'Peridot', sans-serif;font-weight:300;font-size:.88rem;line-height:1.7;opacity:.68;color:var(--obsidian);">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+                </div>
+                <div class="fm-block">
+                    <div class="fm-tag">Peridot — Medium</div>
+                    <div style="font-family:'Peridot', sans-serif;font-weight:500;font-size:1.8rem;line-height:1.5;color:var(--obsidian);margin-bottom:.6rem;word-break:break-all;overflow-wrap:break-word;">AaBbCcDdEeFfGgHhIiJjKkLlMmNnÑñOoPpQqRrSsTtUuVvWwXxYyZz</div>
+                    <div style="font-family:'Peridot', sans-serif;font-weight:500;font-size:.88rem;line-height:1.7;opacity:.68;color:var(--obsidian);">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Font Modal p4 -->
+    <div class="font-modal" id="fm-p4">
+        <div class="font-modal-content">
+            <div class="fm-header">
+                <h3>Tipografía — Propuesta 4</h3>
+                <button class="fm-close-btn" onclick="document.getElementById('fm-p4').classList.remove('active');document.body.style.overflow='auto'">&#215;</button>
+            </div>
+            <div class="fm-body">
+                <div class="fm-block">
+                    <div class="fm-tag">Bebas Neue — Bold</div>
+                    <div style="font-family:'Bebas Neue', sans-serif;font-weight:400;font-size:1.8rem;line-height:1.5;color:var(--obsidian);margin-bottom:.6rem;word-break:break-all;overflow-wrap:break-word;">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ</div>
+                    <div style="font-family:'Bebas Neue', sans-serif;font-weight:400;font-size:.88rem;line-height:1.7;opacity:.68;color:var(--obsidian);">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
